@@ -1,0 +1,277 @@
+"<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Tracker Cards</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:#0b1020;
+      --panel:#121a2b;
+      --panel-2:#182238;
+      --border:#2a3551;
+      --muted:#93a0bc;
+      --text:#edf2ff;
+      --violet:#8b5cf6;
+      --blue:#60a5fa;
+      --pink:#f472b6;
+      --green:#22c55e;
+      --yellow:#facc15;
+      --red:#f87171;
+      --shadow:0 14px 40px rgba(0,0,0,.28);
+    }
+    body {
+      background: radial-gradient(circle at 0% 0%, rgba(168,85,247,.28), transparent 28%), radial-gradient(circle at 100% 0%, rgba(59,130,246,.24), transparent 24%), radial-gradient(circle at 50% 100%, rgba(236,72,153,.18), transparent 30%), linear-gradient(180deg, #0b1020 0%, #11172a 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .glass { background: linear-gradient(135deg, rgba(88,28,135,.42), rgba(30,41,59,.88) 34%, rgba(37,99,235,.28) 72%, rgba(236,72,153,.22)); border:1px solid rgba(255,255,255,.10); box-shadow: var(--shadow); }
+    .chip { border:1px solid rgba(255,255,255,.10); background:linear-gradient(135deg, rgba(15,23,42,.95), rgba(30,41,59,.88)); color:#d1d8ea; }
+    .chip.active { background:rgba(139,92,246,.18); border-color:rgba(139,92,246,.65); color:#d8c7ff; }
+    .chip-owner-san.active { background:rgba(96,165,250,.18); border-color:rgba(96,165,250,.65); color:#bfdbfe; }
+    .chip-owner-aisyah.active { background:rgba(244,114,182,.16); border-color:rgba(244,114,182,.65); color:#fbcfe8; }
+    .field { background:linear-gradient(135deg, rgba(15,23,42,.96), rgba(30,41,59,.88)); border:1px solid rgba(255,255,255,.10); color:var(--text); }
+    .stat { background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(59,130,246,.14) 52%, rgba(236,72,153,.12)); border:1px solid rgba(255,255,255,.08); }
+    .card { background:linear-gradient(145deg, rgba(139,92,246,.28), rgba(30,41,59,.92) 26%, rgba(37,99,235,.22) 58%, rgba(236,72,153,.20) 100%); border:1px solid rgba(255,255,255,.10); box-shadow: var(--shadow); }
+    .muted { color: var(--muted); }
+    .status { border:1px solid transparent; }
+    .status-delivered { background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.25); color:#86efac; }
+    .status-pending { background:rgba(250,204,21,.12); border-color:rgba(250,204,21,.25); color:#fde68a; }
+    .status-cancelled { background:rgba(248,113,113,.12); border-color:rgba(248,113,113,.25); color:#fecaca; }
+    .status-other { background:rgba(96,165,250,.12); border-color:rgba(96,165,250,.25); color:#bfdbfe; }
+    .line-clamp-2 {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-0{bottom:0px}.left-0{left:0px}.right-0{right:0px}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.flex{display:flex}.grid{display:grid}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.border-t{border-top-width:1px}.border-fuchsia-400\/20{border-color:rgb(232 121 249 / 0.2)}.border-sky-400\/20{border-color:rgb(56 189 248 / 0.2)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.bg-\[linear-gradient\(135deg\2c rgba\(88\2c 28\2c 135\2c \.65\)\2c rgba\(15\2c 23\2c 42\2c \.92\)_35\%\2c rgba\(37\2c 99\2c 235\2c \.35\)\2c rgba\(236\2c 72\2c 153\2c \.25\)\)\]{background-image:linear-gradient(135deg,rgba(88,28,135,.65),rgba(15,23,42,.92) 35%,rgba(37,99,235,.35),rgba(236,72,153,.25))}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-28{padding-bottom:7rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-\[0_0_0_1px_rgba\(255\2c 255\2c 255\2c \.05\)\]{--tw-shadow:0 0 0 1px rgba(255,255,255,.05);--tw-shadow-colored:0 0 0 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:justify-between{justify-content:space-between}.md\:p-5{padding:1.25rem}.md\:p-6{padding:1.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-3{grid-column:span 3 / span 3}.xl\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body>
+  <div class="max-w-7xl mx-auto px-4 py-5 pb-28">
+    <div class="glass rounded-3xl p-5 md:p-6 mb-4 border-fuchsia-400/20">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <div class="text-xs uppercase tracking-[0.3em] text-fuchsia-300 font-bold mb-2">NUJ parcel tracker</div>
+          <h1 class="text-3xl md:text-4xl font-black tracking-tight">Gradient parcel cards, still CSV-only.</h1>
+          <p class="muted mt-2 max-w-2xl text-sm md:text-base">Only CSV fields are used: platform, tracking, receiver, category, item description, qty, price, pickup code, NUJ cost, status, remark, and owner.</p>
+        </div>
+        <div class="text-sm muted">File expected: <span class="text-slate-100 font-semibold">./parcels.csv</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <div class="stat rounded-2xl p-4"><div class="muted text-xs uppercase tracking-wide">Visible parcels</div><div id="statCount" class="text-2xl md:text-3xl font-black mt-1">0</div></div>
+      <div class="stat rounded-2xl p-4"><div class="muted text-xs uppercase tracking-wide">RM total</div><div id="statRm" class="text-2xl md:text-3xl font-black mt-1">RM0.00</div></div>
+      <div class="stat rounded-2xl p-4"><div class="muted text-xs uppercase tracking-wide">NUJ cost</div><div id="statBnd" class="text-2xl md:text-3xl font-black mt-1">BND0.00</div></div>
+      <div class="stat rounded-2xl p-4"><div class="muted text-xs uppercase tracking-wide">Delivered</div><div id="statDelivered" class="text-2xl md:text-3xl font-black mt-1">0</div></div>
+    </div>
+
+    <div class="glass rounded-3xl p-4 md:p-5 mb-4 border-sky-400/20">
+      <div class="grid md:grid-cols-4 gap-3">
+        <input id="search" class="field rounded-2xl px-4 py-3 text-sm md:col-span-2" placeholder="Search tracking, pickup code, receiver, item, remark...">
+        <select id="statusFilter" class="field rounded-2xl px-4 py-3 text-sm">
+          <option value="All">All Statuses</option>
+        </select>
+        <select id="remarkFilter" class="field rounded-2xl px-4 py-3 text-sm">
+          <option value="All">All Remarks</option>
+        </select>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="chip active shadow-[0_0_0_1px_rgba(255,255,255,.05)] rounded-full px-3 py-1.5 text-xs font-semibold" data-for-filter="All">All Owners</button>
+        <button class="chip chip-owner-san rounded-full px-3 py-1.5 text-xs font-semibold" data-for-filter="San">San</button>
+        <button class="chip chip-owner-aisyah rounded-full px-3 py-1.5 text-xs font-semibold" data-for-filter="Aisyah">Aisyah</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"><div class="glass rounded-3xl p-8 text-center muted md:col-span-2 xl:col-span-3">No parcels matched your filters.</div></div>
+  </div>
+
+  <div class="fixed bottom-0 left-0 right-0 border-t border-white/10 bg-[linear-gradient(135deg,rgba(88,28,135,.65),rgba(15,23,42,.92)_35%,rgba(37,99,235,.35),rgba(236,72,153,.25))] backdrop-blur-xl px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div class="muted"><span id="footerCount">0</span> visible parcels</div>
+      <div class="flex flex-wrap items-center gap-5">
+        <div><span class="muted">RM Total:</span> <span id="footerRm" class="font-bold text-white">RM0.00</span></div>
+        <div><span class="muted">NUJ Cost:</span> <span id="footerBnd" class="font-bold text-white">BND0.00</span></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const CSV_PATH = './parcels.csv';
+let allRows = [];
+let currentFor = 'All';
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i + 1];
+    if (c === '"') {
+      if (inQuotes && n === '"') { cell += '"'; i++; }
+      else inQuotes = !inQuotes;
+    } else if (c === ',' && !inQuotes) {
+      row.push(cell); cell = '';
+    } else if ((c === '\n' || c === '\r') && !inQuotes) {
+      if (c === '\r' && n === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else {
+      cell += c;
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  const headers = rows.shift().map(h => h.trim());
+  return rows.filter(r => r.some(v => String(v).trim() !== '')).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => obj[h] = (r[idx] ?? '').trim());
+    return obj;
+  });
+}
+
+function num(v) {
+  const n = parseFloat(String(v || '').replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function statusClass(s) {
+  const x = String(s || '').toLowerCase();
+  if (x === 'delivered') return 'status-delivered';
+  if (x === 'pending') return 'status-pending';
+  if (x === 'cancelled') return 'status-cancelled';
+  return 'status-other';
+}
+
+function statusDot(s) {
+  const x = String(s || '').toLowerCase();
+  if (x === 'delivered') return 'bg-green-400';
+  if (x === 'pending') return 'bg-yellow-300';
+  if (x === 'cancelled') return 'bg-red-300';
+  return 'bg-blue-300';
+}
+
+function uniqueValues(key) {
+  return [...new Set(allRows.map(r => (r[key] || '').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
+
+function populateFilters() {
+  const statusFilter = document.getElementById('statusFilter');
+  const remarkFilter = document.getElementById('remarkFilter');
+  uniqueValues('Status').forEach(v => statusFilter.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`));
+  uniqueValues('Remark').forEach(v => remarkFilter.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`));
+}
+
+function filteredRows() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  const remark = document.getElementById('remarkFilter').value;
+  return allRows.filter(r => {
+    const hay = [r['#'], r['Platform'], r['Tracking'], r['Pickup Code'], r['Receiver'], r['Category'], r['Item Description'], r['Qty'], r['Status'], r['Remark'], r['For']].join(' ').toLowerCase();
+    const okSearch = !q || hay.includes(q);
+    const okStatus = status === 'All' || (r['Status'] || '') === status;
+    const okRemark = remark === 'All' || (r['Remark'] || '') === remark;
+    const okFor = currentFor === 'All' || (r['For'] || '') === currentFor;
+    return okSearch && okStatus && okRemark && okFor;
+  });
+}
+
+function ownerBadge(owner) {
+  if (owner === 'Aisyah') return '<span class="inline-flex rounded-full px-2 py-1 text-[11px] font-bold bg-pink-500/15 text-pink-200 border border-pink-400/25">Aisyah</span>';
+  if (owner === 'San') return '<span class="inline-flex rounded-full px-2 py-1 text-[11px] font-bold bg-blue-500/15 text-blue-200 border border-blue-400/25">San</span>';
+  return '';
+}
+
+function render() {
+  const rows = filteredRows();
+  const grid = document.getElementById('grid');
+  if (!rows.length) {
+    grid.innerHTML = '<div class="glass rounded-3xl p-8 text-center muted md:col-span-2 xl:col-span-3">No parcels matched your filters.</div>';
+  } else {
+    grid.innerHTML = rows.map(r => `
+      <article class="card rounded-3xl p-4 md:p-5">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <span class="text-xs uppercase tracking-[0.2em] text-fuchsia-300 font-bold">${escapeHtml(r['Platform'] || '---')}</span>
+              <span class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold ${statusClass(r['Status'])}"><span class="w-1.5 h-1.5 rounded-full ${statusDot(r['Status'])}"></span>${escapeHtml(r['Status'] || '---')}</span>
+              ${ownerBadge(r['For'] || '')}
+            </div>
+            <div class="font-mono text-sm md:text-base font-bold break-all">${escapeHtml(r['Tracking'] || '---')}</div>
+            <div class="muted text-xs mt-1">#${escapeHtml(r['#'] || '')} · ${escapeHtml(r['Receiver'] || '---')}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-black">RM${num(r['Price (RM)']).toFixed(2)}</div>
+            <div class="text-xs text-emerald-200 mt-1">BND${num(r['NUJ Cost']).toFixed(2)}</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 p-3 mb-3">
+          <div class="text-[11px] uppercase tracking-[0.18em] muted mb-1">Item</div>
+          <div class="text-sm line-clamp-3">${escapeHtml(r['Item Description'] || '---')}</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+          <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 p-3">
+            <div class="text-[11px] uppercase tracking-[0.18em] muted mb-1">Category</div>
+            <div class="line-clamp-2">${escapeHtml(r['Category'] || '---')}</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 p-3">
+            <div class="text-[11px] uppercase tracking-[0.18em] muted mb-1">Qty</div>
+            <div>${escapeHtml(r['Qty'] || '---')}</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 p-3">
+            <div class="text-[11px] uppercase tracking-[0.18em] muted mb-1">Pickup Code</div>
+            <div class="font-mono break-all">${escapeHtml(r['Pickup Code'] || '—')}</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/10 p-3">
+            <div class="text-[11px] uppercase tracking-[0.18em] muted mb-1">Remark</div>
+            <div>${escapeHtml(r['Remark'] || '—')}</div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  const rmTotal = rows.reduce((s, r) => s + num(r['Price (RM)']), 0);
+  const bndTotal = rows.reduce((s, r) => s + num(r['NUJ Cost']), 0);
+  const delivered = rows.filter(r => String(r['Status']).toLowerCase() === 'delivered').length;
+
+  document.getElementById('statCount').textContent = rows.length;
+  document.getElementById('statRm').textContent = `RM${rmTotal.toFixed(2)}`;
+  document.getElementById('statBnd').textContent = `BND${bndTotal.toFixed(2)}`;
+  document.getElementById('statDelivered').textContent = delivered;
+  document.getElementById('footerCount').textContent = rows.length;
+  document.getElementById('footerRm').textContent = `RM${rmTotal.toFixed(2)}`;
+  document.getElementById('footerBnd').textContent = `BND${bndTotal.toFixed(2)}`;
+}
+
+async function init() {
+  const res = await fetch(CSV_PATH, { cache: 'no-store' });
+  const text = await res.text();
+  allRows = parseCSV(text);
+  populateFilters();
+  render();
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('statusFilter').addEventListener('change', render);
+document.getElementById('remarkFilter').addEventListener('change', render);
+document.querySelectorAll('[data-for-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFor = btn.dataset.forFilter;
+    document.querySelectorAll('[data-for-filter]').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+});
+
+init().catch(err => {
+  document.getElementById('grid').innerHTML = '<div class="glass rounded-3xl p-8 text-red-200 md:col-span-2 xl:col-span-3">Could not load parcels.csv. Required CSV columns are: #, Platform, Tracking, Receiver, Category, Item Description, Qty, Price (RM), Pickup Code, NUJ Cost, Status, Remark, For.</div>';
+  console.error(err);
+});
+</script>
+
+
+</body></html>"
